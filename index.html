@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>SHIELD – Women Safety System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#0a1628;
+  --blue:#1a6ef8;
+  --sky:#38b6ff;
+  --teal:#00c9b1;
+  --red:#ff3b5c;
+  --orange:#ff7043;
+  --green:#00e676;
+  --yellow:#ffd600;
+  --white:#f0f8ff;
+  --card:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.12);
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(26,110,248,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(0,201,177,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 10%, rgba(224,64,251,0.08) 0%, transparent 50%);
+  pointer-events:none;z-index:0;
+}
+nav{
+  display:flex;justify-content:space-around;align-items:center;
+  background:rgba(10,22,40,0.95);
+  backdrop-filter:blur(20px);
+  position:fixed;width:100%;top:0;z-index:100;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 30px rgba(0,0,0,0.5);
+}
+nav button{
+  background:none;border:none;color:rgba(255,255,255,0.6);
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;
+  letter-spacing:.6px;cursor:pointer;
+  padding:15px 8px;text-transform:uppercase;
+  border-bottom:3px solid transparent;
+  transition:all .25s;flex:1;
+}
+nav button:hover,nav button.active-nav{
+  color:var(--sky);border-bottom-color:var(--sky);
+  background:rgba(56,182,255,0.07);
+}
+.page{display:none;padding:85px 16px 50px;position:relative;z-index:1}
+.active{display:block}
+h1{
+  font-family:'Orbitron',sans-serif;font-size:2.6rem;font-weight:900;
+  background:linear-gradient(135deg,var(--sky),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:3px;
+}
+h2{
+  font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:700;
+  color:var(--sky);letter-spacing:2px;margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--sky),transparent);}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  padding:18px;border-radius:16px;margin:12px 0;
+  backdrop-filter:blur(10px);box-shadow:var(--shadow);
+}
+.card-title{
+  font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--sky);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.dot-teal{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 8px var(--teal);flex-shrink:0;
+}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:16px 12px;text-align:center;
+  backdrop-filter:blur(10px);transition:transform .2s,border-color .2s;
+}
+.feature-card:hover{transform:translateY(-3px);border-color:rgba(56,182,255,0.3)}
+.feature-card .icon{font-size:1.8rem;margin-bottom:6px}
+.feature-card .ft{font-size:.82rem;font-weight:800;color:var(--sky)}
+.feature-card .fd{font-size:.72rem;color:rgba(255,255,255,0.45);margin-top:3px}
+.badge{
+  display:inline-block;padding:3px 11px;border-radius:20px;
+  font-size:.7rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;
+}
+.badge-blue{background:rgba(26,110,248,0.2);color:var(--sky);border:1px solid rgba(26,110,248,0.35)}
+.badge-red{background:rgba(255,59,92,0.18);color:var(--red);border:1px solid rgba(255,59,92,0.3)}
+.badge-teal{background:rgba(0,201,177,0.18);color:var(--teal);border:1px solid rgba(0,201,177,0.3)}
+.trigger-section{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:20px;margin:14px 0;
+  backdrop-filter:blur(10px);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.trigger-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;
+}
+.trigger-voice::before{background:linear-gradient(90deg,var(--blue),var(--sky))}
+.trigger-heart::before{background:linear-gradient(90deg,var(--red),var(--orange))}
+.trigger-btn::before{background:linear-gradient(90deg,var(--teal),var(--green))}
+.trigger-label{
+  font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;
+  letter-spacing:1.5px;margin-bottom:12px;text-transform:uppercase;
+}
+canvas{
+  display:block;border-radius:10px;width:100%;max-width:360px;
+  border:1px solid var(--border);
+}
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:700;
+}
+.pill-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,0.2);transition:background .4s;
+}
+@keyframes blink-dot{0%,100%{opacity:1}50%{opacity:.2}}
+.dot-active{background:var(--teal)!important;animation:blink-dot 1.2s infinite}
+.dot-red{background:var(--red)!important;animation:blink-dot .8s infinite}
+
+#transcriptBox{
+  margin-top:10px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;
+  font-size:.82rem;color:rgba(255,255,255,0.6);
+  min-height:38px;display:none;
+  line-height:1.5;
+}
+#transcriptBox span{color:var(--sky);font-weight:700;}
+
+.big-btn-wrap{display:flex;justify-content:center;margin:14px 0 8px}
+.emergency-btn{
+  width:115px;height:115px;border-radius:50%;
+  border:3px solid rgba(56,182,255,0.4);cursor:pointer;
+  font-family:'Orbitron',sans-serif;font-size:.82rem;font-weight:700;
+  letter-spacing:2px;color:white;
+  background:linear-gradient(145deg,#2177ff,#0a4bc8);
+  box-shadow:0 0 30px rgba(26,110,248,0.3),inset 0 1px 0 rgba(255,255,255,0.15);
+  transition:background .5s,border-color .4s,transform .15s,box-shadow .4s;
+  position:relative;overflow:hidden;
+}
+.emergency-btn::before{
+  content:'';position:absolute;inset:8px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.12);
+}
+.emergency-btn:hover{transform:scale(1.05);box-shadow:0 0 40px rgba(26,110,248,0.5)}
+.emergency-btn.pressed{
+  background:linear-gradient(145deg,#ff4d6a,#b00d26)!important;
+  border-color:rgba(255,59,92,0.6)!important;
+  animation:pulse-red 1s infinite;
+}
+@keyframes pulse-red{
+  0%{box-shadow:0 0 0 0 rgba(255,59,92,0.6)}
+  70%{box-shadow:0 0 0 24px rgba(255,59,92,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}
+}
+.btn{
+  padding:12px 22px;border:none;border-radius:10px;
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
+  margin:6px 4px;cursor:pointer;transition:all .2s;letter-spacing:.3px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue),#0d4fc8);color:white;
+  box-shadow:0 4px 18px rgba(26,110,248,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,110,248,0.5)}
+.btn-cancel{
+  background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.65);
+  border:1px solid var(--border);
+}
+.btn-cancel:hover{background:rgba(255,255,255,0.12);color:white}
+.btn:active{transform:scale(.97)!important}
+.step{
+  display:flex;align-items:flex-start;gap:14px;padding:16px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;margin:10px 0;backdrop-filter:blur(8px);
+}
+.step-num{
+  min-width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:900;flex-shrink:0;
+}
+.s1{background:linear-gradient(135deg,var(--blue),var(--sky));box-shadow:0 0 14px rgba(26,110,248,0.4)}
+.s2{background:linear-gradient(135deg,var(--orange),var(--yellow));box-shadow:0 0 14px rgba(255,112,67,0.4)}
+.s3{background:linear-gradient(135deg,var(--red),#b00d26);box-shadow:0 0 14px rgba(255,59,92,0.4)}
+.step-text strong{display:block;font-size:.92rem;margin-bottom:3px;color:var(--white)}
+.step-text span{font-size:.8rem;color:rgba(255,255,255,0.48);line-height:1.5}
+.stat-row{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.stat-row:last-child{border:none}
+.stat-label{
+  font-size:.72rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.8px;color:rgba(255,255,255,0.4);width:95px;flex-shrink:0;
+}
+.stat-val{font-size:.92rem;font-weight:700}
+.val-green{color:var(--green)}
+.val-red{color:var(--red);animation:flicker .5s infinite alternate}
+.val-yellow{color:var(--yellow)}
+@keyframes flicker{from{opacity:1}to{opacity:.65}}
+#cameraBox{
+  display:none;align-items:center;gap:8px;margin:8px 0;
+  background:rgba(255,59,92,0.1);border:1px solid rgba(255,59,92,0.25);
+  padding:9px 14px;border-radius:8px;
+  font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:1.5px;color:var(--red);
+}
+.rec-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--red);flex-shrink:0;animation:blink-dot .7s infinite;
+}
+#videoWrap{
+  display:none;margin-top:10px;
+  border-radius:12px;overflow:hidden;
+  border:2px solid var(--red);
+  position:relative;
+  box-shadow:0 0 24px rgba(255,59,92,0.3);
+}
+#videoWrap .rec-badge{
+  position:absolute;top:8px;left:10px;z-index:2;
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,0.65);
+  padding:4px 10px;border-radius:20px;
+  font-family:'Orbitron',sans-serif;font-size:.65rem;
+  color:var(--red);letter-spacing:1px;
+}
+#videoWrap .rec-badge .rec-dot{width:7px;height:7px;}
+#liveVideo{
+  width:100%;display:block;background:#000;
+  max-height:240px;object-fit:cover;
+}
+.msg-item{
+  display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--border);
+  font-size:.88rem;font-weight:700;animation:slide-in .35s ease both;
+}
+@keyframes slide-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.msg-item:last-child{border:none}
+.msg-icon{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;
+}
+.map-wrapper{border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:12px}
+.page-footer{text-align:center;margin-top:28px;font-size:.68rem;color:rgba(255,255,255,0.2);letter-spacing:1.2px;}
+
+/* Alarm indicator overlay */
+#alarmOverlay{
+  display:none;
+  position:fixed;inset:0;z-index:50;
+  pointer-events:none;
+  border:4px solid transparent;
+  animation:alarm-flash .5s infinite alternate;
+}
+@keyframes alarm-flash{
+  from{border-color:rgba(255,59,92,0);box-shadow:inset 0 0 0 rgba(255,59,92,0);}
+  to{border-color:rgba(255,59,92,0.7);box-shadow:inset 0 0 40px rgba(255,59,92,0.15);}
+}
+
+/* Always-on mic indicator */
+#bgMicBadge{
+  position:fixed;bottom:18px;right:16px;z-index:200;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(10,22,40,0.92);
+  border:1px solid rgba(0,201,177,0.35);
+  padding:7px 14px 7px 10px;
+  border-radius:30px;
+  font-family:'Orbitron',sans-serif;font-size:.65rem;
+  color:var(--teal);letter-spacing:1.2px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 4px 18px rgba(0,201,177,0.15);
+  transition:border-color .3s,color .3s;
+}
+#bgMicBadge.alert-mode{
+  border-color:rgba(255,59,92,0.6);
+  color:var(--red);
+  box-shadow:0 4px 18px rgba(255,59,92,0.25);
+}
+#bgMicDot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 6px var(--teal);
+  animation:blink-dot 1.5s infinite;
+  flex-shrink:0;
+}
+#bgMicBadge.alert-mode #bgMicDot{
+  background:var(--red);
+  box-shadow:0 0 6px var(--red);
+  animation:blink-dot .6s infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- Alarm border flash overlay -->
+<div id="alarmOverlay"></div>
+<!-- Always-on mic badge -->
+<div id="bgMicBadge"><div id="bgMicDot"></div>MIC ACTIVE</div>
+
+
+<nav id="mainNav">
+  <button onclick="show('home',this)">🏠 Home</button>
+  <button onclick="show('how',this)">⚙️ How</button>
+  <button onclick="show('types',this)">🔔 Triggers</button>
+  <button onclick="show('demo',this)">🚨 Demo</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div style="text-align:center;padding:10px 0 18px">
+    <div style="font-size:3.2rem;margin-bottom:6px">🛡️</div>
+    <h1>SHIELD</h1>
+    <p style="margin-top:6px;font-size:.82rem;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase">Women Safety System</p>
+  </div>
+  <div style="border-left:3px solid var(--teal);padding-left:14px;margin:16px 0 20px;color:rgba(255,255,255,0.65);font-size:.92rem;line-height:1.7">
+    A woman should not depend on her phone to stay alive.<br>
+    SHIELD is always on — always watching — always ready.
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="dot-teal"></div>About the Device</div>
+    <p style="font-size:.88rem;color:rgba(255,255,255,0.65);line-height:1.7">
+      Standalone wearable safety device with built-in SIM, GPS, camera, microphone,
+      and biometric sensors. <b style="color:var(--sky)">No phone required.</b> Works 24/7 independently.
+    </p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="icon">📡</div><div class="ft">SIM + GPS</div><div class="fd">Always connected</div></div>
+    <div class="feature-card"><div class="icon">📷</div><div class="ft">Live Camera</div><div class="fd">Auto-records on alert</div></div>
+    <div class="feature-card"><div class="icon">🎙️</div><div class="ft">Voice Detect</div><div class="fd">"HELP ME" trigger</div></div>
+    <div class="feature-card"><div class="icon">❤️</div><div class="ft">Heart Rate</div><div class="fd">Panic spike detection</div></div>
+    <div class="feature-card"><div class="icon">🔘</div><div class="ft">SOS Button</div><div class="fd">Physical one-press</div></div>
+    <div class="feature-card"><div class="icon">🚔</div><div class="ft">Auto Alert</div><div class="fd">Police + contacts</div></div>
+  </div>
+  <div class="page-footer">SHIELD • V2.0 • WOMEN SAFETY SYSTEM</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how" class="page">
+  <h2>How It Works</h2>
+  <div class="step">
+    <div class="step-num s1">1</div>
+    <div class="step-text">
+      <strong>Danger Detected</strong>
+      <span>Triggered by voice command, heart rate spike, or physical button press on the device</span>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num s2">2</div>
+    <div class="step-text">
+      <strong>45-Second Confirmation</strong>
+      <span>Deep alarm sounds — press Cancel if it was a false alarm, otherwise wait</span>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num s3">3</div>
+    <div class="step-text">
+      <strong>Emergency Mode Activated</strong>
+      <span>Camera records, GPS shares live location, police & personal contacts are notified instantly</span>
+    </div>
+  </div>
+  <div style="margin-top:22px;text-align:center">
+    <button class="btn btn-primary" onclick="voice()">▶ Simulate "HELP ME"</button>
+    <p id="confirm" style="margin-top:12px;font-weight:700;color:var(--yellow);font-size:.88rem;min-height:18px"></p>
+  </div>
+</div>
+
+<!-- TRIGGERS -->
+<div id="types" class="page">
+  <h2>Activation Triggers</h2>
+
+  <!-- VOICE -->
+  <div class="trigger-section trigger-voice">
+    <div class="trigger-label" style="color:var(--sky)">🎙 Voice Trigger</div>
+    <span class="badge badge-blue">Real Microphone Detection</span>
+    <p style="font-size:.8rem;color:rgba(255,255,255,0.5);margin-bottom:14px">
+      Say <b style="color:var(--sky)">"HELP ME"</b> out loud — microphone listens in real time
+    </p>
+    <button class="btn btn-primary" onclick="voice()">🎙 Start Listening</button>
+    <canvas id="voiceGraph" height="90" style="margin-top:12px"></canvas>
+    <div id="transcriptBox">🎙 Listening... <span id="transcriptText"></span></div>
+    <div class="status-pill">
+      <div class="pill-dot" id="voiceDot"></div>
+      <span id="voiceStatus">Silent</span>
+    </div>
+  </div>
+
+  <!-- HEART RATE -->
+  <div class="trigger-section trigger-heart">
+    <div class="trigger-label" style="color:#ff7a7a">❤️ Heart Rate Trigger</div>
+    <span class="badge badge-red">Biometric Monitoring</span>
+    <p style="font-size:.8rem;color:rgba(255,255,255,0.5);margin-bottom:14px">
+      Activates when BPM exceeds <b style="color:var(--red)">120 BPM</b> — detected as panic state
+    </p>
+    <button class="btn btn-primary" onclick="heart()">Trigger Heart Rate</button>
+    <canvas id="heartGraph" height="90" style="margin-top:12px"></canvas>
+    <div class="status-pill">
+      <div class="pill-dot" id="hrDot"></div>
+      Heart Rate: <span id="hr" style="color:var(--red)">72</span> BPM
+    </div>
+  </div>
+
+  <!-- BUTTON -->
+  <div class="trigger-section trigger-btn">
+    <div class="trigger-label" style="color:var(--teal)">🔴 Emergency Button</div>
+    <span class="badge badge-teal">Physical Press</span>
+    <p style="font-size:.8rem;color:rgba(255,255,255,0.5);margin-bottom:6px">
+      Press the physical SOS button on the device to trigger emergency mode
+    </p>
+    <div class="big-btn-wrap">
+      <button id="emergencyBtnVisual" class="emergency-btn" onclick="buttonPress()">PRESS</button>
+    </div>
+    <canvas id="buttonAnim" height="80" style="margin-top:8px"></canvas>
+    <div class="status-pill">
+      <div class="pill-dot" id="btnDot"></div>
+      <span id="btnStatus">Waiting for press...</span>
+    </div>
+  </div>
+
+  <p id="typeStatus" style="margin-top:14px;font-weight:800;font-size:.9rem;min-height:20px;text-align:center;color:var(--yellow)"></p>
+</div>
+
+<!-- LIVE DEMO -->
+<div id="demo" class="page">
+  <h2>Live Demo</h2>
+  <div style="margin-bottom:8px">
+    <button class="btn btn-primary" onclick="voice()">▶ Simulate Alert</button>
+    <button class="btn btn-cancel" onclick="cancel()">✕ Cancel</button>
+  </div>
+  <div class="card">
+    <div class="card-title"><div class="dot-teal"></div>System Status</div>
+    <div class="stat-row">
+      <div class="stat-label">Status</div>
+      <div class="stat-val val-green" id="status">● Normal</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-label">Countdown</div>
+      <div class="stat-val" id="timer" style="color:var(--white)">—</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-label">Camera</div>
+      <div class="stat-val" id="cam" style="color:rgba(255,255,255,0.4)">Off</div>
+    </div>
+    <div id="cameraBox">
+      <div class="rec-dot"></div>
+      REC — CAMERA ACTIVE
+    </div>
+    <div id="videoWrap">
+      <div class="rec-badge">
+        <div class="rec-dot"></div>
+        LIVE REC
+      </div>
+      <video id="liveVideo" autoplay playsinline muted></video>
+    </div>
+    <div class="stat-row">
+      <div class="stat-label">Location</div>
+      <div class="stat-val" id="loc" style="color:rgba(255,255,255,0.4)">Not shared</div>
+    </div>
+  </div>
+  <div class="map-wrapper">
+    <iframe width="100%" height="190" style="border:0;display:block"
+      src="https://maps.google.com/maps?q=12.9716,77.5946&z=15&output=embed"></iframe>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">
+      <div class="dot-teal" style="background:var(--orange);box-shadow:0 0 8px var(--orange)"></div>
+      Alerts Sent
+    </div>
+    <div id="msgs"></div>
+    <p id="noMsgs" style="font-size:.8rem;color:rgba(255,255,255,0.3);text-align:center;padding:10px 0">
+      No alerts sent yet
+    </p>
+  </div>
+  <div class="page-footer">SHIELD EMERGENCY SYSTEM • ALL ALERTS ARE SIMULATED</div>
+</div>
+
+<script>
+let time=0,interval=null,activated=false,confirming=false;
+let hr=72,hrInterval=null,voiceInterval=null;
+let btnInterval=null,btnX=10,btnDone=false;
+let recognition=null;
+
+/* ─── DEEP ALARM ENGINE (Web Audio API) ─── */
+let audioCtx=null;
+let alarmNodes=[];  // oscillators + gain nodes to stop later
+
+function getAudioCtx(){
+  if(!audioCtx || audioCtx.state==='closed'){
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  }
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function startDeepAlarm(){
+  stopDeepAlarm(); // ensure clean state
+  const ctx=getAudioCtx();
+
+  // ── Layer 1: low rumble sub-bass oscillator (40 Hz)
+  const sub=ctx.createOscillator();
+  const subGain=ctx.createGain();
+  sub.type='sine';
+  sub.frequency.setValueAtTime(40,ctx.currentTime);
+  subGain.gain.setValueAtTime(0.6,ctx.currentTime);
+  sub.connect(subGain);subGain.connect(ctx.destination);
+  sub.start();
+
+  // ── Layer 2: rising wail oscillator — sweeps 180→440Hz every 1s
+  const wail=ctx.createOscillator();
+  const wailGain=ctx.createGain();
+  wail.type='sawtooth';
+
+  function scheduleWailSweep(){
+    const now=ctx.currentTime;
+    wail.frequency.cancelScheduledValues(now);
+    wail.frequency.setValueAtTime(180,now);
+    wail.frequency.linearRampToValueAtTime(440,now+0.9);
+    wail.frequency.linearRampToValueAtTime(180,now+1.0);
+  }
+
+  wailGain.gain.setValueAtTime(0.18,ctx.currentTime);
+
+  // Apply a tremolo LFO to wail gain for urgency pulse
+  const lfo=ctx.createOscillator();
+  const lfoGain=ctx.createGain();
+  lfo.type='square';
+  lfo.frequency.setValueAtTime(2.5,ctx.currentTime);  // 2.5 pulses/sec
+  lfoGain.gain.setValueAtTime(0.12,ctx.currentTime);
+  lfo.connect(lfoGain);lfoGain.connect(wailGain.gain);
+
+  wail.connect(wailGain);wailGain.connect(ctx.destination);
+  lfo.start();wail.start();
+
+  // ── Layer 3: sharp alert beep every 1s (800 Hz, 80ms)
+  const beepMaster=ctx.createGain();
+  beepMaster.gain.setValueAtTime(0.35,ctx.currentTime);
+  beepMaster.connect(ctx.destination);
+
+  let beepTimer=null;
+  function scheduleBeep(){
+    const b=ctx.createOscillator();
+    const bg=ctx.createGain();
+    b.type='square';
+    b.frequency.setValueAtTime(800,ctx.currentTime);
+    bg.gain.setValueAtTime(0,ctx.currentTime);
+    bg.gain.linearRampToValueAtTime(0.4,ctx.currentTime+0.01);
+    bg.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.12);
+    b.connect(bg);bg.connect(beepMaster);
+    b.start();b.stop(ctx.currentTime+0.13);
+  }
+
+  scheduleBeep();
+  beepTimer=setInterval(scheduleBeep,1000);
+
+  // Schedule wail sweeps
+  scheduleWailSweep();
+  const wailTimer=setInterval(scheduleWailSweep,1000);
+
+  alarmNodes=[
+    {node:sub,gain:subGain},
+    {node:wail,gain:wailGain},
+    {node:lfo,gain:lfoGain}
+  ];
+  // store timers for cleanup
+  alarmNodes._beepTimer=beepTimer;
+  alarmNodes._wailTimer=wailTimer;
+
+  // Show alarm flash border
+  document.getElementById('alarmOverlay').style.display='block';
+}
+
+function stopDeepAlarm(){
+  if(!alarmNodes||!alarmNodes.length) return;
+  const ctx=getAudioCtx();
+  alarmNodes.forEach(({node,gain})=>{
+    try{
+      gain.gain.cancelScheduledValues(ctx.currentTime);
+      gain.gain.setValueAtTime(gain.gain.value,ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0,ctx.currentTime+0.1);
+      node.stop(ctx.currentTime+0.15);
+    }catch(e){}
+  });
+  if(alarmNodes._beepTimer) clearInterval(alarmNodes._beepTimer);
+  if(alarmNodes._wailTimer) clearInterval(alarmNodes._wailTimer);
+  alarmNodes=[];
+
+  // Hide alarm flash
+  document.getElementById('alarmOverlay').style.display='none';
+}
+
+/* ─── NAV ─── */
+function show(p,btn){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById(p).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active-nav'));
+  if(btn)btn.classList.add('active-nav');
+}
+document.querySelector('nav button').classList.add('active-nav');
+
+/* ─── BACKGROUND 24/7 MIC (always listening, silent) ─── */
+let bgRecognition=null;
+let bgMicRunning=false;
+
+function startBackgroundMic(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition) return;
+  if(bgMicRunning) return;
+
+  bgRecognition=new SpeechRecognition();
+  bgRecognition.continuous=true;
+  bgRecognition.interimResults=true;
+  bgRecognition.lang='en-US';
+  bgMicRunning=true;
+
+  bgRecognition.onresult=(event)=>{
+    if(confirming||activated) return;
+    let transcript="";
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      transcript+=event.results[i][0].transcript;
+    }
+    transcript=transcript.toLowerCase().trim();
+
+    const triggers=["help me","help","emergency","save me","danger","bachao","help karo"];
+    const matched=triggers.some(t=>transcript.includes(t));
+
+    if(matched){
+      // Flash badge
+      document.getElementById('bgMicBadge').classList.add('alert-mode');
+      // Show on triggers page too
+      document.getElementById("typeStatus").innerText="⚠️ 'HELP ME' Detected! Activating...";
+      // Start voice graph (visual feedback)
+      startVoiceGraph();
+      // Trigger countdown
+      setTimeout(startConfirm, 400);
+    }
+  };
+
+  bgRecognition.onerror=(e)=>{
+    if(e.error==='not-allowed'){
+      bgMicRunning=false;
+      document.getElementById('bgMicBadge').style.display='none';
+    }
+  };
+
+  bgRecognition.onend=()=>{
+    bgMicRunning=false;
+    // Restart immediately unless emergency active
+    if(!activated){
+      setTimeout(()=>{
+        bgMicRunning=false;
+        startBackgroundMic();
+      },300);
+    }
+  };
+
+  try{ bgRecognition.start(); }
+  catch(e){ bgMicRunning=false; }
+}
+
+function stopBackgroundMic(){
+  if(bgRecognition){
+    try{bgRecognition.stop();}catch(e){}
+    bgRecognition=null;
+  }
+  bgMicRunning=false;
+}
+
+/* AUTO-START on page load */
+window.addEventListener('load',()=>{
+  setTimeout(startBackgroundMic, 800);
+});
+
+
+/* VOICE GRAPH */
+function startVoiceGraph(){
+  const c=document.getElementById("voiceGraph");
+  c.width=c.offsetWidth||340;c.height=90;
+  const ctx=c.getContext("2d");
+  if(voiceInterval)clearInterval(voiceInterval);
+  voiceInterval=setInterval(()=>{
+    ctx.fillStyle="#0d1f40";ctx.fillRect(0,0,c.width,c.height);
+    for(let i=0;i<c.width;i+=7){
+      const amp=Math.random()*36;
+      const g=ctx.createLinearGradient(0,c.height/2-amp,0,c.height/2+amp);
+      g.addColorStop(0,"rgba(56,182,255,0.9)");
+      g.addColorStop(1,"rgba(0,201,177,0.5)");
+      ctx.strokeStyle=g;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(i,c.height/2-amp);ctx.lineTo(i,c.height/2+amp);ctx.stroke();
+    }
+  },80);
+}
+
+/* HEART GRAPH */
+function startHeartGraph(){
+  const c=document.getElementById("heartGraph");
+  c.width=c.offsetWidth||340;c.height=90;
+  const ctx=c.getContext("2d");
+  document.getElementById("hrDot").classList.add("dot-red");
+  if(hrInterval)clearInterval(hrInterval);
+  let pts=[],x=0;
+  hrInterval=setInterval(()=>{
+    if(hr<145)hr+=Math.random()*5;
+    document.getElementById("hr").innerText=Math.round(hr);
+    const base=c.height*0.7;
+    const spike=Math.min(hr/145,1);
+    const y=base-(spike*c.height*0.6)*(Math.random()>0.7?1:0.15);
+    pts.push({x,y});x+=3;
+    if(x>c.width){x=0;pts=[];}
+    ctx.fillStyle="#1a0a10";ctx.fillRect(0,0,c.width,c.height);
+    ctx.strokeStyle="rgba(255,255,255,0.05)";ctx.lineWidth=1;
+    for(let g=0;g<c.height;g+=20){
+      ctx.beginPath();ctx.moveTo(0,g);ctx.lineTo(c.width,g);ctx.stroke();
+    }
+    const color=hr>120?"#ff3b5c":"#ff7043";
+    ctx.strokeStyle=color;ctx.lineWidth=2;
+    ctx.shadowColor=color;ctx.shadowBlur=10;
+    ctx.beginPath();
+    pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();ctx.shadowBlur=0;
+    ctx.strokeStyle="rgba(255,255,255,0.15)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke();
+  },80);
+}
+
+/* BUTTON ANIMATION */
+function startButtonAnim(){
+  const c=document.getElementById("buttonAnim");
+  c.width=c.offsetWidth||340;c.height=80;
+  const bctx=c.getContext("2d");
+  btnX=10;btnDone=false;
+  if(btnInterval)clearInterval(btnInterval);
+  btnInterval=setInterval(()=>{
+    bctx.clearRect(0,0,c.width,c.height);
+    const tx=c.width-54,ty=c.height/2,threshold=tx-32;
+    const touched=btnX>=threshold;
+    bctx.beginPath();bctx.arc(tx,ty,32,0,Math.PI*2);
+    bctx.fillStyle=touched?"rgba(255,59,92,0.2)":"rgba(26,110,248,0.15)";bctx.fill();
+    const gr=bctx.createRadialGradient(tx-5,ty-5,2,tx,ty,22);
+    if(touched){gr.addColorStop(0,"#ff6b82");gr.addColorStop(1,"#b00d26");}
+    else{gr.addColorStop(0,"#38b6ff");gr.addColorStop(1,"#0d4fc8");}
+    bctx.beginPath();bctx.arc(tx,ty,22,0,Math.PI*2);
+    bctx.fillStyle=gr;bctx.fill();
+    bctx.strokeStyle="rgba(255,255,255,0.25)";bctx.lineWidth=1.5;bctx.stroke();
+    bctx.fillStyle="white";bctx.font="bold 8px Orbitron,Arial";
+    bctx.textAlign="center";bctx.textBaseline="middle";
+    bctx.fillText(touched?"SOS":"BTN",tx,ty);
+    bctx.strokeStyle="rgba(255,255,255,0.1)";bctx.lineWidth=1;bctx.setLineDash([4,5]);
+    bctx.beginPath();bctx.moveTo(50,ty);bctx.lineTo(tx-26,ty);bctx.stroke();
+    bctx.setLineDash([]);
+    if(!btnDone){
+      bctx.font="24px Arial";bctx.textAlign="left";
+      bctx.fillText("👉",btnX,ty-11);
+      btnX+=4;
+      if(btnX>=threshold){
+        btnDone=true;clearInterval(btnInterval);btnInterval=null;
+        bctx.clearRect(0,0,c.width,c.height);
+        bctx.beginPath();bctx.arc(tx,ty,32,0,Math.PI*2);
+        bctx.fillStyle="rgba(255,59,92,0.22)";bctx.fill();
+        const gf=bctx.createRadialGradient(tx-5,ty-5,2,tx,ty,22);
+        gf.addColorStop(0,"#ff6b82");gf.addColorStop(1,"#b00d26");
+        bctx.beginPath();bctx.arc(tx,ty,22,0,Math.PI*2);
+        bctx.fillStyle=gf;bctx.fill();
+        bctx.strokeStyle="rgba(255,255,255,0.25)";bctx.lineWidth=1.5;bctx.stroke();
+        bctx.fillStyle="white";bctx.font="bold 8px Orbitron,Arial";
+        bctx.textAlign="center";bctx.textBaseline="middle";bctx.fillText("SOS",tx,ty);
+        bctx.font="24px Arial";bctx.textAlign="left";bctx.fillText("👉",tx-44,ty-11);
+        document.getElementById("btnStatus").innerText="✅ Button Pressed!";
+        document.getElementById("btnDot").classList.remove("dot-active");
+        document.getElementById("btnDot").classList.add("dot-red");
+        const big=document.getElementById("emergencyBtnVisual");
+        big.classList.add("pressed");big.innerText="SOS!";
+      }
+    }
+  },35);
+}
+
+/* REAL MIC VOICE DETECTION */
+function startRealVoiceDetection(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    document.getElementById("typeStatus").innerText="⚠️ Not supported. Please use Chrome or Edge.";
+    return;
+  }
+  recognition=new SpeechRecognition();
+  recognition.continuous=true;
+  recognition.interimResults=true;
+  recognition.lang='en-US';
+
+  const tBox=document.getElementById("transcriptBox");
+  const tText=document.getElementById("transcriptText");
+  tBox.style.display="block";
+
+  recognition.onstart=()=>{
+    document.getElementById("voiceStatus").innerText="🎙 Listening... say HELP ME";
+    document.getElementById("typeStatus").innerText="🎙 Microphone active — say 'HELP ME'";
+    document.getElementById("voiceDot").classList.add("dot-active");
+  };
+
+  recognition.onresult=(event)=>{
+    let transcript="";
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      transcript+=event.results[i][0].transcript;
+    }
+    transcript=transcript.toLowerCase().trim();
+    tText.innerText='"'+transcript+'"';
+
+    if(
+      transcript.includes("help me")||
+      transcript.includes("help")||
+      transcript.includes("emergency")||
+      transcript.includes("save me")||
+      transcript.includes("danger")
+    ){
+      recognition.stop();recognition=null;
+      document.getElementById("voiceDot").classList.remove("dot-active");
+      document.getElementById("voiceDot").classList.add("dot-red");
+      document.getElementById("voiceStatus").innerText="✅ HELP ME detected!";
+      document.getElementById("typeStatus").innerText="⚠️ 'HELP ME' Detected! Activating...";
+      tBox.style.background="rgba(255,59,92,0.1)";
+      tBox.style.borderColor="rgba(255,59,92,0.3)";
+      tBox.style.color="var(--red)";
+      if(voiceInterval){clearInterval(voiceInterval);voiceInterval=null;}
+      startConfirm();
+    }
+  };
+
+  recognition.onerror=(event)=>{
+    if(event.error==='not-allowed'){
+      document.getElementById("typeStatus").innerText="⚠️ Microphone access denied. Please allow mic permission.";
+      document.getElementById("voiceStatus").innerText="Permission denied";
+      tBox.style.display="none";
+    } else if(event.error==='no-speech'){
+      document.getElementById("voiceStatus").innerText="No speech detected, still listening...";
+    } else {
+      document.getElementById("typeStatus").innerText="⚠️ Mic error: "+event.error;
+    }
+  };
+
+  recognition.onend=()=>{
+    if(!confirming&&!activated&&recognition!==null){
+      try{recognition.start();}catch(e){}
+    }
+  };
+
+  recognition.start();
+}
+
+/* TRIGGERS */
+function voice(){
+  const tBox=document.getElementById("transcriptBox");
+  tBox.style.display="none";
+  tBox.style.background="rgba(255,255,255,0.04)";
+  tBox.style.borderColor="var(--border)";
+  tBox.style.color="rgba(255,255,255,0.6)";
+  document.getElementById("transcriptText").innerText="";
+  document.getElementById("voiceStatus").innerText="Starting...";
+  document.getElementById("typeStatus").innerText="🎙 Initializing microphone...";
+  document.getElementById("voiceDot").classList.remove("dot-active","dot-red");
+
+  if(recognition){try{recognition.stop();}catch(e){}recognition=null;}
+
+  startVoiceGraph();
+  startRealVoiceDetection();
+}
+
+function heart(){
+  hr=88;startHeartGraph();
+  document.getElementById("typeStatus").innerText="❤️ Monitoring heart rate...";
+  setTimeout(()=>{
+    document.getElementById("typeStatus").innerText="⚠️ Panic heart rate detected!";
+    if(hrInterval){clearInterval(hrInterval);hrInterval=null;}
+    startConfirm();
+  },3500);
+}
+
+function buttonPress(){
+  const big=document.getElementById("emergencyBtnVisual");
+  big.classList.remove("pressed");big.innerText="PRESS";
+  document.getElementById("btnStatus").innerText="Finger approaching...";
+  document.getElementById("btnDot").classList.remove("dot-red");
+  startButtonAnim();
+  setTimeout(()=>{
+    document.getElementById("typeStatus").innerText="⚠️ Emergency button pressed!";
+    startConfirm();
+  },3200);
+}
+
+/* ─── CONFIRM — plays deep alarm for entire 45s ─── */
+function startConfirm(){
+  if(activated||confirming)return;
+  confirming=true;time=45;
+
+  document.getElementById("status").innerText="⏳ Confirming...";
+  document.getElementById("status").className="stat-val val-yellow";
+  document.getElementById("timer").innerText=time+"s remaining";
+
+  // 🔊 Start the deep alarm immediately
+  startDeepAlarm();
+
+  interval=setInterval(()=>{
+    time--;
+    document.getElementById("timer").innerText=time+"s remaining";
+    if(time<=0){
+      clearInterval(interval);
+      stopDeepAlarm();   // stop alarm before emergency mode kicks in
+      confirming=false;
+      activate();
+    }
+  },1000);
+}
+
+/* CANCEL */
+function cancel(){
+  clearInterval(interval);confirming=false;activated=false;
+
+  // Stop mic
+  if(recognition){try{recognition.stop();}catch(e){}recognition=null;}
+  if(voiceInterval){clearInterval(voiceInterval);voiceInterval=null;}
+  document.getElementById("voiceDot").classList.remove("dot-active","dot-red");
+  document.getElementById("voiceStatus").innerText="Silent";
+  document.getElementById("transcriptBox").style.display="none";
+  document.getElementById("transcriptText").innerText="";
+
+  // Stop deep alarm
+  stopDeepAlarm();
+
+  document.getElementById("status").innerText="● Normal";
+  document.getElementById("status").className="stat-val val-green";
+  document.getElementById("timer").innerText="—";
+  document.getElementById("cam").innerText="Off";
+  document.getElementById("cam").style.color="rgba(255,255,255,0.4)";
+  document.getElementById("cameraBox").style.display="none";
+  document.getElementById("loc").innerText="Not shared";
+  document.getElementById("loc").style.color="rgba(255,255,255,0.4)";
+  document.getElementById("msgs").innerHTML="";
+  document.getElementById("noMsgs").style.display="block";
+
+  const video=document.getElementById("liveVideo");
+  const videoWrap=document.getElementById("videoWrap");
+  if(video.srcObject){
+    video.srcObject.getTracks().forEach(t=>t.stop());
+    video.srcObject=null;
+  }
+  videoWrap.style.display="none";
+}
+
+/* ─── EMERGENCY CONTACTS ─── */
+const CONTACTS=[
+  {name:"Contact 1", number:"+919121262282"},
+  {name:"Contact 2", number:"+918861487769"}
+];
+
+/* ─── GET LOCATION THEN SEND MESSAGES ─── */
+function sendEmergencyMessages(lat,lng){
+  const mapsLink=lat
+    ? `https://maps.google.com/?q=${lat},${lng}`
+    : "https://maps.google.com/?q=12.9716,77.5946";
+
+  const sosMsg=`🚨 SOS EMERGENCY ALERT 🚨\nI need immediate help! This is an automated emergency alert from SHIELD Safety System.\n📍 My Live Location: ${mapsLink}\n⏰ Time: ${new Date().toLocaleTimeString()}\nPlease contact emergency services or come to my location immediately!`;
+
+  // Encode for URLs
+  const encodedMsg=encodeURIComponent(sosMsg);
+  const numbersRaw=CONTACTS.map(c=>c.number.replace(/\D/g,'')).join(',');
+
+  // Open SMS app (sms: URI with multiple numbers)
+  // Small delay between opens so browser doesn't block
+  setTimeout(()=>{
+    // SMS — works on Android/iOS
+    const smsNumbers=CONTACTS.map(c=>c.number).join(';');
+    window.open(`sms:${smsNumbers}?body=${encodedMsg}`,'_blank');
+  },300);
+
+  setTimeout(()=>{
+    // WhatsApp to contact 1
+    const wa1=CONTACTS[0].number.replace(/\D/g,'');
+    window.open(`https://wa.me/${wa1}?text=${encodedMsg}`,'_blank');
+  },1200);
+
+  setTimeout(()=>{
+    // WhatsApp to contact 2
+    const wa2=CONTACTS[1].number.replace(/\D/g,'');
+    window.open(`https://wa.me/${wa2}?text=${encodedMsg}`,'_blank');
+  },2100);
+}
+
+/* ACTIVATE */
+function activate(){
+  activated=true;
+  document.getElementById("status").innerText="🚨 EMERGENCY MODE";
+  document.getElementById("status").className="stat-val val-red";
+  document.getElementById("timer").innerText="Active";
+  document.getElementById("cam").innerText="● Recording";
+  document.getElementById("cam").style.color="var(--red)";
+  document.getElementById("cameraBox").style.display="flex";
+  document.getElementById("loc").innerText="📍 Live sharing";
+  document.getElementById("loc").style.color="var(--green)";
+  document.getElementById("noMsgs").style.display="none";
+
+  const videoWrap=document.getElementById("videoWrap");
+  const video=document.getElementById("liveVideo");
+  videoWrap.style.display="block";
+  navigator.mediaDevices.getUserMedia({video:true,audio:false})
+    .then(stream=>{video.srcObject=stream;video.play();})
+    .catch(()=>{
+      videoWrap.innerHTML=`
+        <div style="padding:16px;text-align:center;color:var(--red);font-size:.82rem;">
+          ⚠️ Camera access denied or unavailable.<br>
+          <span style="color:rgba(255,255,255,0.4);font-size:.75rem">Please allow camera permission and try again.</span>
+        </div>`;
+    });
+
+  // Get GPS location then send SOS messages
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos=>sendEmergencyMessages(pos.coords.latitude, pos.coords.longitude),
+      ()=>sendEmergencyMessages(null,null),
+      {timeout:5000}
+    );
+  } else {
+    sendEmergencyMessages(null,null);
+  }
+
+  const alerts=[
+    {icon:"📱",bg:"rgba(0,201,177,0.15)",color:"var(--teal)",text:"SMS sent to Emergency Contact 1"},
+    {icon:"💬",bg:"rgba(56,182,255,0.15)",color:"var(--sky)",text:"WhatsApp sent to Emergency Contact 1"},
+    {icon:"📱",bg:"rgba(0,201,177,0.15)",color:"var(--teal)",text:"SMS sent to Emergency Contact 2"},
+    {icon:"💬",bg:"rgba(56,182,255,0.15)",color:"var(--sky)",text:"WhatsApp sent to Emergency Contact 2"},
+    {icon:"🚔",bg:"rgba(255,59,92,0.15)",color:"var(--red)",text:"Police notified"},
+    {icon:"📍",bg:"rgba(255,214,0,0.12)",color:"var(--yellow)",text:"Live location shared"},
+  ];
+  const container=document.getElementById("msgs");
+  container.innerHTML="";
+  alerts.forEach((m,i)=>{
+    setTimeout(()=>{
+      const d=document.createElement("div");
+      d.className="msg-item";
+      d.innerHTML=`
+        <div class="msg-icon" style="background:${m.bg}">${m.icon}</div>
+        <span style="color:${m.color}">${m.text}</span>
+        <span style="margin-left:auto;font-size:.7rem;color:rgba(255,255,255,0.3)">✓ Sent</span>
+      `;
+      container.appendChild(d);
+    },i*200);
+  });
+}
+</script>
+</body>
+</html>
